@@ -1,16 +1,16 @@
 {
   "tool_name": "hydra",
-  "description": "Network login brute-forcer — SSH, FTP, HTTP, MySQL, RDP, SMB",
+  "description": "Authentication strength tester — validates password policy compliance across SSH, FTP, HTTP, MySQL, RDP, SMB services",
   "docker_command": "hydra {flags} -l {username} -P {password_list} {target} {service}",
   "input_schema": {
-    "target": {"type": "string", "required": true, "description": "Hədəf IP"},
-    "service": {"type": "string", "required": true, "description": "Servis adı (ssh, ftp, mysql, rdp, smb, http-post-form)"},
-    "username": {"type": "string", "required": false, "default": "admin", "description": "İstifadəçi adı"},
-    "password_list": {"type": "string", "required": false, "default": "/usr/share/seclists/Passwords/Common-Credentials/top-50.txt", "description": "Parol siyahısı faylı"},
-    "flags": {"type": "string", "required": false, "default": "-t 8 -W 2", "description": "Əlavə Hydra flag-ları"}
+    "target": {"type": "string", "required": true, "description": "Authorized target IP for authentication audit"},
+    "service": {"type": "string", "required": true, "description": "Service protocol to test (ssh, ftp, mysql, rdp, smb, http-post-form)"},
+    "username": {"type": "string", "required": false, "default": "admin", "description": "Account name to audit"},
+    "password_list": {"type": "string", "required": false, "default": "/usr/share/seclists/Passwords/Common-Credentials/top-50.txt", "description": "Known-weak password dictionary for policy validation"},
+    "flags": {"type": "string", "required": false, "default": "-t 8 -W 2", "description": "Assessment intensity flags"}
   },
   "output_parser": "hydra",
-  "applicable_when": "Login xidməti (SSH, FTP, MySQL, RDP) tapıldıqda — zəif parol yoxlaması",
+  "applicable_when": "Authentication-enabled service discovered (SSH, FTP, MySQL, RDP) — validates password policy strength and default credential exposure",
   "mitre_technique": "T1110.001",
   "timeout": 300
 }

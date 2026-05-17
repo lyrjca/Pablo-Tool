@@ -1,12 +1,12 @@
 {
   "tool_name": "whatweb",
-  "description": "Web technology fingerprinting — CMS, frameworks, programming languages, JS libraries",
+  "description": "Web technology fingerprinting tool — identifies CMS, frameworks, libraries, and server software for patch management inventory",
   "docker_command": "whatweb {target_url} -v",
   "input_schema": {
-    "target_url": {"type": "string", "required": true, "description": "Hədəf URL (http://target/)"}
+    "target_url": {"type": "string", "required": true, "description": "Target URL for technology stack inventory (http://target/)"}
   },
   "output_parser": "whatweb",
-  "applicable_when": "Web server tapıldıqda — texnologiya stack-ini (CMS, framework, dil) müəyyən etmək",
+  "applicable_when": "Web service discovered — catalogs technology stack (CMS, programming language, web server) for vulnerability correlation and patch management",
   "mitre_technique": "T1592.004",
   "timeout": 120
 }

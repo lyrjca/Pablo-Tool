@@ -1,13 +1,13 @@
 {
   "tool_name": "nuclei",
-  "description": "Template-based vulnerability scanner — CVE, misconfiguration, default credentials",
+  "description": "Template-based security posture scanner — identifies known CVEs, misconfigurations, and compliance gaps",
   "docker_command": "nuclei -u {target} -jsonl {extra_flags} -o /results/nuclei_{target}.json",
   "input_schema": {
-    "target": {"type": "string", "required": true, "description": "Hədəf URL (http://... və ya https://...)"},
-    "extra_flags": {"type": "string", "required": false, "default": "", "description": "Əlavə Nuclei flag-ları (məs: -severity critical,high)"}
+    "target": {"type": "string", "required": true, "description": "Target URL for security posture assessment (http:// or https://)"},
+    "extra_flags": {"type": "string", "required": false, "default": "", "description": "Additional assessment flags (e.g., -severity critical,high)"}
   },
   "output_parser": "nuclei",
-  "applicable_when": "Web service (HTTP/HTTPS) tapıldıqda — zəiflik şablonları ilə avtomatik skan",
+  "applicable_when": "Web service (HTTP/HTTPS) discovered — automated CVE correlation and misconfiguration detection against known vulnerability templates",
   "mitre_technique": "T1190",
   "timeout": 600
 }

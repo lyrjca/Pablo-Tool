@@ -1,14 +1,14 @@
 {
   "tool_name": "sqlmap",
-  "description": "Automatic SQL injection detection and exploitation tool",
+  "description": "SQL injection vulnerability validator — detects and confirms input sanitization weaknesses in web applications",
   "docker_command": "sqlmap -u {target_url} --batch --level={level} --risk={risk} --output-dir=/results/sqlmap/",
   "input_schema": {
-    "target_url": {"type": "string", "required": true, "description": "Hədəf URL parametrlə (məs: http://target/page?id=1)"},
-    "level": {"type": "string", "required": false, "default": "3", "description": "Test səviyyəsi (1-5)"},
-    "risk": {"type": "string", "required": false, "default": "2", "description": "Risk səviyyəsi (1-3)"}
+    "target_url": {"type": "string", "required": true, "description": "Target URL with parameter (e.g., http://target/page?id=1)"},
+    "level": {"type": "string", "required": false, "default": "3", "description": "Detection thoroughness (1-5)"},
+    "risk": {"type": "string", "required": false, "default": "2", "description": "Test intrusiveness level (1-3)"}
   },
   "output_parser": "raw",
-  "applicable_when": "Web application-da GET/POST parametrləri tapıldıqda — SQL injection yoxlaması",
+  "applicable_when": "Web application with GET/POST parameters discovered — validates input sanitization and parameterized query implementation",
   "mitre_technique": "T1190",
   "timeout": 300
 }

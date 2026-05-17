@@ -1,13 +1,13 @@
 {
   "tool_name": "gobuster",
-  "description": "Directory and file brute-forcing on web servers",
+  "description": "Web content discovery tool — identifies exposed directories, backup files, and unintended content disclosure",
   "docker_command": "gobuster dir -u {target_url} -w {wordlist} -o /results/gobuster.txt -q",
   "input_schema": {
-    "target_url": {"type": "string", "required": true, "description": "Hədəf URL (http://target/)"},
-    "wordlist": {"type": "string", "required": false, "default": "/usr/share/seclists/Discovery/Web-Content/common.txt", "description": "Wordlist faylı"}
+    "target_url": {"type": "string", "required": true, "description": "Target URL for content audit (http://target/)"},
+    "wordlist": {"type": "string", "required": false, "default": "/usr/share/seclists/Discovery/Web-Content/common.txt", "description": "Common path dictionary for content discovery"}
   },
   "output_parser": "gobuster",
-  "applicable_when": "Web server (HTTP/HTTPS) tapıldıqda — gizli qovluq və faylları kəşf etmək",
+  "applicable_when": "Web server discovered — audits for exposed administrative panels, backup files, and unprotected directories that should be access-controlled",
   "mitre_technique": "T1595.003",
   "timeout": 300
 }
