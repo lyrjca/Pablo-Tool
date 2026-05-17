@@ -15,61 +15,67 @@
     ╚═╝  ╚═╝╚══════╝ ╚═════╝ ╚═════╝ ╚═╝  ╚═══╝
 ```
 
-# 👻 GhostRecon — God-Mode AI Red Team Agent
+# 🛡️ GhostRecon — AI-Powered Security Assessment Framework
 
-**Tam Avtonom Kibertəhlükəsizlik Penetrasiya Test Agenti**
+**Automated Vulnerability Assessment & Security Posture Validation for Lab Environments**
 
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10+-blue.svg)](https://www.python.org/downloads/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](https://opensource.org/licenses/MIT)
 [![Docker](https://img.shields.io/badge/Docker-Required-blue.svg)](https://www.docker.com/)
-[![Multi-LLM](https://img.shields.io/badge/LLM-Groq%20|%20Gemini%20|%20OpenRouter%20|%20Cerebras-red.svg)](#-dəstəklənən-llm-providerlər)
+[![NIST SP 800-115](https://img.shields.io/badge/Methodology-NIST%20SP%20800--115-orange.svg)](#-assessment-methodology)
+[![Multi-LLM](https://img.shields.io/badge/LLM-Groq%20|%20Gemini%20|%20OpenRouter%20|%20Cerebras-purple.svg)](#-supported-llm-providers)
 
-*Bir IP ünvanı ver — qalanını AI özü etsin: kəşfiyyat, zəiflik analizi, təsdiqləmə, credential harvesting və hesabatlama.*
+*AI-driven security assessment automation for authorized lab environments — asset discovery, vulnerability correlation, finding verification, and remediation reporting.*
 
 </div>
 
 ---
 
-## 🎯 Nədir Bu?
+## 🎯 What Is This?
 
-GhostRecon, yerli laboratoriya mühitində **heç bir insan müdaxiləsi olmadan** tam avtomatik penetrasiya testi həyata keçirən AI agentidir. 
+GhostRecon is an **AI-powered security assessment framework** designed for **authorized lab environments**. It automates the repetitive tasks that security engineers perform daily during internal audits and vulnerability assessments.
 
-Siz sadəcə hədəf IP-ni verirsiz, agent:
-1. 🔍 **Kəşfiyyat aparır** — açıq portları, xidmətləri, OS-i tapır
-2. 📋 **Enumerasiya edir** — gizli qovluqları, texnologiya stack-ini kəşf edir
-3. 💉 **Zəiflik tapır** — CVE-ləri, misconfiguration-ları aşkarlayır
-4. ✅ **Təsdiqləyir** — hər tapıntını sübut edərək false positive-ləri yox edir
-5. 🔐 **Credential toplayır** — parolları tapır və digər servislərə qarşı sınayır
-6. 📊 **Detallı hesabat yazır** — CVSS, MITRE ATT&CK mapping, PoC, remediation
+Given an authorized target IP, the agent:
+1. 🔍 **Discovers assets** — maps open ports, services, versions, and operating systems
+2. 📋 **Audits configurations** — identifies exposed directories, technology stacks, and information disclosure
+3. 🔎 **Correlates vulnerabilities** — cross-references service versions against CVE databases
+4. ✅ **Validates findings** — eliminates false positives through evidence-based verification
+5. 🔐 **Tests credential policies** — assesses password strength and identifies default credential exposure
+6. 📊 **Generates remediation reports** — CVSS scoring, MITRE ATT&CK mapping, and actionable fix guidance
 
-Bütün bunları **ReAct (Reason + Act) + Reflection** framework-ü ilə edir: hər addımda düşünür, hərəkət edir, nəticəni qiymətləndirir və strategiyasını uyğunlaşdırır.
-
----
-
-## ⚠️ Xəbərdarlıq
-
-> **Bu alət YALNIZ öz laboratoriya mühitinizdə və ya yazılı icazəniz olan sistemlərdə istifadə edilməlidir.** İcazəsiz sistemlərə qarşı istifadə etmək qanunsuzdur. Müəllif heç bir sui-istifadəyə görə məsuliyyət daşımır.
+All powered by the **ReAct (Reason + Act) + Reflection** cognitive framework: the AI thinks, acts, observes results, and adapts its assessment strategy — just like a senior security engineer would.
 
 ---
 
-## 🏗️ Arxitektura
+## 📋 Intended Use & Legal Notice
+
+> **This tool is designed for authorized security assessments only.** It is intended to be used by:
+> - Security professionals conducting **authorized internal audits**
+> - IT teams performing **vulnerability assessments** on their own infrastructure
+> - Students and researchers working in **isolated lab environments** (Metasploitable, DVWA, HackTheBox, etc.)
+>
+> **Using this tool against systems without explicit written authorization is illegal and unethical.** The authors assume no liability for misuse.
+
+---
+
+## 🏗️ Architecture
 
 ```
 ┌─────────────────────────────────────────────────────────┐
-│                    HOST SİSTEM (Windows/Ubuntu)          │
+│                    HOST SYSTEM (Windows/Ubuntu)          │
 │                                                         │
 │  ┌──────────────┐  ┌──────────────┐  ┌──────────────┐  │
 │  │ 🧠 Orchestrator│  │ 💾 SQLite DB │  │ 🌐 Dashboard │  │
-│  │  (Baş Beyin)  │  │ (Yaddaş)     │  │ (Real-time)  │  │
+│  │  (AI Engine)  │  │ (Findings)   │  │ (Real-time)  │  │
 │  └──────┬───────┘  └──────────────┘  └──────────────┘  │
 │         │                                               │
 │  ┌──────┴───────┐  ┌──────────────┐  ┌──────────────┐  │
-│  │ 🤖 Sub-Agents │  │ 🔌 Plugins   │  │ 🥷 Stealth   │  │
-│  │ Recon/Exploit │  │ (JSON Tools) │  │ (Evasion)    │  │
+│  │ 🤖 Sub-Agents │  │ 🔌 Plugins   │  │ 🎚️ Profiles  │  │
+│  │ Recon/Verify  │  │ (JSON Tools) │  │ (Intensity)  │  │
 │  └──────┬───────┘  └──────────────┘  └──────────────┘  │
 │         │  docker exec                                  │
 ├─────────┼───────────────────────────────────────────────┤
-│         ▼            DOCKER SANDBOX                     │
+│         ▼            DOCKER SANDBOX (Isolated)          │
 │  ┌─────────────────────────────────────────────────┐    │
 │  │  🐳 Kali Linux Rolling                          │    │
 │  │  Nmap | Nuclei | SQLmap | Hydra | Gobuster      │    │
@@ -78,46 +84,57 @@ Bütün bunları **ReAct (Reason + Act) + Reflection** framework-ü ilə edir: h
 └─────────────────────────────────────────────────────────┘
 ```
 
-## 🤖 Dəstəklənən LLM Providerlər
+## 📐 Assessment Methodology
 
-| Provider | Pulsuz Modellər | Sürət | API Key Alma |
-|----------|----------------|-------|--------------|
+GhostRecon follows established security assessment frameworks:
+
+| Standard | How It's Applied |
+|----------|-----------------|
+| **NIST SP 800-115** | Technical Guide for Information Security Testing |
+| **PTES** | Penetration Testing Execution Standard phases |
+| **OWASP** | Web application security verification |
+| **MITRE ATT&CK** | Findings mapped to adversary technique taxonomy |
+
+## 🤖 Supported LLM Providers
+
+| Provider | Free Models | Speed | Get API Key |
+|----------|-------------|-------|-------------|
 | **Groq** | Llama 3.3 70B, Mixtral 8x7B | ⚡⚡⚡ | [console.groq.com](https://console.groq.com/keys) |
-| **Google Gemini** | Gemini 2.0 Flash (1M tok/dəq!) | ⚡⚡⚡ | [aistudio.google.com](https://aistudio.google.com/apikey) |
+| **Google Gemini** | Gemini 2.0 Flash (1M tok/min!) | ⚡⚡⚡ | [aistudio.google.com](https://aistudio.google.com/apikey) |
 | **OpenRouter** | Llama 70B, Qwen 72B, DeepSeek V3 | ⚡⚡ | [openrouter.ai](https://openrouter.ai/keys) |
-| **Cerebras** | Llama 3.3 70B (~2000 tok/san) | ⚡⚡⚡⚡⚡ | [cloud.cerebras.ai](https://cloud.cerebras.ai/) |
+| **Cerebras** | Llama 3.3 70B (~2000 tok/s) | ⚡⚡⚡⚡⚡ | [cloud.cerebras.ai](https://cloud.cerebras.ai/) |
 
-> 💡 **Hamısı pulsuz!** İstədiyiniz provideri seçin və ya **Fallback Chain** aktivləşdirin — biri uğursuz olsa avtomatik növbətiyə keçir.
+> 💡 **All free!** Choose your preferred provider or enable **Fallback Chain** — if one fails, it automatically switches to the next.
 
 ---
 
-## 🚀 Qurulum (Installation)
+## 🚀 Installation
 
-### Tələblər
+### Requirements
 - **Python 3.10+**
-- **Docker Desktop** (Windows) və ya **Docker Engine** (Ubuntu/Linux)
-- **API Key** (ən azı bir provider üçün — hamısı pulsuzdur)
+- **Docker Desktop** (Windows) or **Docker Engine** (Ubuntu/Linux)
+- **API Key** (at least one provider — all are free)
 
-### ⚡ Sürətli Qurulum (One-Click)
+### ⚡ Quick Install (One-Click)
 
 **Ubuntu/Linux:**
 ```bash
-git clone https://github.com/kaikushh808-eng/PabloDiscordBot.git
-cd PabloDiscordBot
+git clone https://github.com/lyrjca/Pablo-Tool.git
+cd Pablo-Tool
 chmod +x install.sh
 ./install.sh
 ```
 
 **Windows:**
 ```powershell
-git clone https://github.com/kaikushh808-eng/PabloDiscordBot.git
-cd PabloDiscordBot
+git clone https://github.com/lyrjca/Pablo-Tool.git
+cd Pablo-Tool
 python setup_wizard.py
 ```
 
-### 🧙 İnteraktiv Setup Wizard (Tövsiyə Edilir!)
+### 🧙 Interactive Setup Wizard (Recommended!)
 
-Setup Wizard hər şeyi avtomatik edir — gözəl terminal GUI ilə:
+The Setup Wizard handles everything automatically with a beautiful terminal GUI:
 
 ```bash
 python setup_wizard.py
@@ -125,29 +142,27 @@ python setup_wizard.py
 
 <div align="center">
 
-| Addım | Nə Edir |
-|-------|---------|
-| 📋 Sistem Yoxlaması | Python, Docker, disk sahəsi yoxlayır |
-| 🐍 Virtual Mühit | `venv/` yaradır |
-| 📦 Asılılıqlar | `requirements.txt` quraşdırır |
-| 🔑 API Keys | İnteraktiv API key konfiqurasiyası |
-| 🐳 Docker Sandbox | Kali Linux konteynerini qaldırır |
-| 🎉 Son Təlimat | İstifadə komandaslarını göstərir |
+| Step | What It Does |
+|------|-------------|
+| 📋 System Check | Validates Python, Docker, disk space |
+| 🐍 Virtual Env | Creates `venv/` |
+| 📦 Dependencies | Installs `requirements.txt` |
+| 🔑 API Keys | Interactive API key configuration |
+| 🐳 Docker Sandbox | Builds isolated Kali Linux container |
+| 🎉 Ready! | Shows usage commands |
 
 </div>
 
-### 📝 Əllə Qurulum (Addım-addım)
-
 <details>
-<summary>Kliklə: Əllə addım-addım qurulum</summary>
+<summary>📝 Manual Installation (Step-by-Step)</summary>
 
-#### Addım 1: Repo-nu Klonla
+#### Step 1: Clone Repository
 ```bash
-git clone https://github.com/kaikushh808-eng/PabloDiscordBot.git
-cd PabloDiscordBot
+git clone https://github.com/lyrjca/Pablo-Tool.git
+cd Pablo-Tool
 ```
 
-#### Addım 2: Python Virtual Mühiti Yarat
+#### Step 2: Create Virtual Environment
 ```bash
 # Windows
 python -m venv venv
@@ -158,18 +173,18 @@ python3 -m venv venv
 source venv/bin/activate
 ```
 
-#### Addım 3: Asılılıqları Quraşdır
+#### Step 3: Install Dependencies
 ```bash
 pip install -r requirements.txt
 ```
 
-#### Addım 4: API Key-i Təyin Et
+#### Step 4: Configure API Keys
 ```bash
 cp .env.example .env
-# .env faylını açın və ən azı bir provider üçün API key-i yazın
+# Edit .env and add at least one provider's API key
 ```
 
-#### Addım 5: Docker-i Hazırla
+#### Step 5: Start Docker Sandbox
 ```bash
 docker-compose up -d
 ```
@@ -178,88 +193,90 @@ docker-compose up -d
 
 ---
 
-## 🎮 İstifadə
+## 🎮 Usage
 
-### Əsas Skan
+### Security Assessment
 ```bash
-# Defolt ayarlarla (Groq + Normal profil)
+# Standard assessment (Groq + Normal intensity)
 python main.py scan --target 192.168.1.10
 
-# Google Gemini ilə
+# Using Google Gemini
 python main.py scan --target 192.168.1.10 --provider gemini
 
-# Stealth modda (IDS-dən yayınma)
+# Minimal intensity (low-noise assessment)
 python main.py scan --target 192.168.1.10 --profile stealth
 
-# Aqressiv modda, 50 addımlıq
+# Thorough assessment, 50 steps max
 python main.py scan --target 10.0.0.5 --profile aggressive --max-steps 50 --provider cerebras
 
-# Fallback zənciri (Groq uğursuz → Gemini → OpenRouter → Cerebras)
+# Fallback chain (Groq → Gemini → OpenRouter → Cerebras)
 python main.py scan --target 192.168.1.10 --provider fallback
 ```
 
 ### Real-Time Dashboard
 ```bash
 python main.py dashboard
-# Brauzerdə: http://127.0.0.1:8443
+# Open in browser: http://127.0.0.1:8443
 ```
 
-### Son Skan Statusu
+### Last Assessment Status
 ```bash
 python main.py status
 ```
 
 ---
 
-## 📁 Layihə Strukturu
+## 📁 Project Structure
 
 ```
 GhostRecon/
-├── main.py                          # CLI giriş nöqtəsi
-├── config.yaml                      # Konfiqurasiya (API keys, profillər, scope)
-├── requirements.txt                 # Python asılılıqları
+├── main.py                          # CLI entry point
+├── config.yaml                      # Configuration (providers, profiles, scope)
+├── requirements.txt                 # Python dependencies
+├── setup_wizard.py                  # Interactive setup GUI
+├── install.sh                       # One-click Linux installer
 ├── Dockerfile.kali                  # Kali sandbox Dockerfile
 ├── docker-compose.yml               # Docker Compose
-├── .env.example                     # API key nümunəsi
+├── .env.example                     # API key template
 │
-├── core/                            # 🧠 Beyin
-│   ├── orchestrator.py              # Baş komandan — bütün modulları koordinasiya edir
-│   ├── react_engine.py              # ReAct + Reflection dövrü
-│   ├── state_machine.py             # Kill Chain faza keçidləri
-│   ├── llm_provider.py              # Multi-Provider LLM interfeysi
-│   └── prompts.py                   # AI sistem promptları
+├── core/                            # 🧠 AI Engine
+│   ├── orchestrator.py              # Assessment coordinator
+│   ├── react_engine.py              # ReAct + Reflection cognitive loop
+│   ├── state_machine.py             # Assessment phase transitions
+│   ├── llm_provider.py              # Multi-Provider LLM interface
+│   └── prompts.py                   # Defensive security assessment prompts
 │
 ├── sandbox/                         # 🐳 Docker Sandbox
-│   ├── docker_manager.py            # Konteyner lifecycle idarəsi
-│   ├── sanitizer.py                 # Command injection qorunması
-│   └── output_parser.py             # Alət çıxışı parser (Nmap, Nuclei, Hydra...)
+│   ├── docker_manager.py            # Container lifecycle management
+│   ├── sanitizer.py                 # Command injection protection
+│   └── output_parser.py             # Tool output parsers (Nmap, Nuclei, etc.)
 │
-├── agents/                          # 🤖 Sub-Agentlər
-│   ├── recon_agent.py               # Kəşfiyyat (Nmap, WhatWeb)
-│   ├── exploit_agent.py             # Zəiflik sınağı (Nuclei, SQLmap, Hydra)
-│   └── post_exploit_agent.py        # Post-exploitation (credential reuse)
+├── agents/                          # 🤖 Assessment Sub-Agents
+│   ├── recon_agent.py               # Asset discovery (Nmap, WhatWeb)
+│   ├── exploit_agent.py             # Vulnerability verification (Nuclei, SQLmap)
+│   └── post_exploit_agent.py        # Impact assessment & credential policy testing
 │
-├── memory/                          # 💾 Yaddaş (SQLite)
+├── memory/                          # 💾 Findings Database (SQLite)
 │   ├── database.py                  # Async SQLite CRUD
-│   ├── models.py                    # 20+ Pydantic data model
-│   └── evidence.py                  # SHA-256 sübut zənciri
+│   ├── models.py                    # 20+ Pydantic data models
+│   └── evidence.py                  # SHA-256 evidence chain
 │
-├── plugins/                         # 🔌 Plugin Sistemi
-│   ├── registry.py                  # Dinamik alət yükləyici
-│   └── tools/                       # Alət JSON sxemaları
-│       ├── nmap.json
-│       ├── nuclei.json
-│       ├── sqlmap.json
-│       ├── hydra.json
-│       ├── gobuster.json
-│       ├── nikto.json
-│       └── whatweb.json
+├── plugins/                         # 🔌 Plugin System
+│   ├── registry.py                  # Dynamic tool loader
+│   └── tools/                       # Tool JSON schemas
+│       ├── nmap.json                # Asset discovery
+│       ├── nuclei.json              # CVE correlation
+│       ├── sqlmap.json              # Input validation testing
+│       ├── hydra.json               # Credential policy testing
+│       ├── gobuster.json            # Content discovery
+│       ├── nikto.json               # Compliance scanning
+│       └── whatweb.json             # Technology fingerprinting
 │
-├── stealth/                         # 🥷 Evasion
-│   └── evasion.py                   # Stealth/Normal/Aggressive profillər
+├── stealth/                         # 🎚️ Assessment Profiles
+│   └── evasion.py                   # Minimal/Standard/Thorough profiles
 │
-├── credentials/                     # 🔐 Credential Vault
-│   └── vault.py                     # Parol saxlama & cross-service reuse
+├── credentials/                     # 🔐 Credential Findings
+│   └── vault.py                     # Password policy validation & cross-service testing
 │
 ├── dashboard/                       # 🌐 Web Dashboard
 │   ├── server.py                    # FastAPI + WebSocket
@@ -268,12 +285,12 @@ GhostRecon/
 │       ├── style.css
 │       └── app.js
 │
-├── reporting/                       # 📊 Hesabat
-│   ├── generator.py                 # MD/HTML/JSON hesabat yaradıcı
-│   ├── mitre_mapper.py              # MITRE ATT&CK xəritələnməsi
+├── reporting/                       # 📊 Remediation Reports
+│   ├── generator.py                 # MD/HTML/JSON report generator
+│   ├── mitre_mapper.py              # MITRE ATT&CK mapping
 │   └── templates/
 │
-└── tests/                           # 🧪 Testlər
+└── tests/                           # 🧪 Tests
     ├── test_sandbox.py
     ├── test_memory.py
     ├── test_react.py
@@ -282,131 +299,132 @@ GhostRecon/
 
 ---
 
-## 🔧 Konfiqurasiya
+## 🔧 Configuration
 
-`config.yaml` faylından bütün ayarları idarə edə bilərsiniz:
+All settings are managed via `config.yaml`:
 
 ```yaml
-# LLM Provider seçimi
+# LLM Provider
 llm:
   provider: "groq"  # groq | openrouter | gemini | cerebras | fallback
 
-# Agent davranışı
+# Assessment behavior
 agent:
-  max_steps: 30              # Maksimum dövrü addım
+  max_steps: 30              # Maximum assessment steps
   aggression_profile: "normal"  # stealth | normal | aggressive
 
-# Hədəf scope (yalnız bu subnets-ə icazə)
+# Authorized scope (only these subnets are allowed)
 scope:
   allowed_subnets:
     - "192.168.1.0/24"
     - "10.0.0.0/8"
 ```
 
-### Stealth Profilləri
+### Assessment Intensity Profiles
 
-| Profil | Nmap | Nuclei | Hydra | Nə Vaxt İstifadə |
-|--------|------|--------|-------|-------------------|
-| `stealth` | T1, fragment, random | 10 req/s | 2 thread | IDS/IPS olan mühit |
-| `normal` | T3, service detect | 50 req/s | 8 thread | Ümumi laboratoriya |
-| `aggressive` | T4, full scripts | 150 req/s | 16 thread | İzolyasiya edilmiş mühit |
+| Profile | Nmap | Nuclei | Hydra | When To Use |
+|---------|------|--------|-------|-------------|
+| `stealth` | T1, fragment, random | 10 req/s | 2 threads | Production-adjacent environments |
+| `normal` | T3, service detection | 50 req/s | 8 threads | General lab assessment |
+| `aggressive` | T4, full scripts | 150 req/s | 16 threads | Fully isolated lab environments |
 
 ---
 
-## 🔌 Yeni Alət Əlavə Etmək
+## 🔌 Adding New Tools
 
-Kodu dəyişməyə ehtiyac yoxdur! Sadəcə `plugins/tools/` qovluğuna JSON faylı əlavə edin:
+No code changes needed! Simply add a JSON file to `plugins/tools/`:
 
 ```json
 {
   "tool_name": "dirb",
-  "description": "Web content scanner",
+  "description": "Web content discovery scanner",
   "docker_command": "dirb {target_url} /usr/share/wordlists/dirb/common.txt -o /results/dirb.txt",
   "input_schema": {
     "target_url": {"type": "string", "required": true}
   },
   "output_parser": "raw",
-  "applicable_when": "Web server tapıldıqda — əlavə directory scanning",
+  "applicable_when": "Web server discovered — additional content discovery for access control validation",
   "mitre_technique": "T1595.003"
 }
 ```
 
-Agent avtomatik olaraq bu aləti kəşf edəcək və lazım olan anda istifadə edəcək.
+The agent will automatically discover and use the tool when appropriate.
 
 ---
 
-## 📊 Hesabat Nümunəsi
+## 📊 Report Output
 
-Agent skan bitdikdə `reports/` qovluğunda aşağıdakı faylları yaradır:
+After assessment, reports are generated in `reports/`:
 
-- `report_YYYYMMDD_HHMMSS.md` — Markdown hesabat
-- `report_YYYYMMDD_HHMMSS.html` — HTML hesabat (brauzerdə açıla bilir)
-- `report_YYYYMMDD_HHMMSS.json` — JSON (maşın oxunaqlı)
+- `report_YYYYMMDD_HHMMSS.md` — Markdown report
+- `report_YYYYMMDD_HHMMSS.html` — HTML report (browser-viewable)
+- `report_YYYYMMDD_HHMMSS.json` — JSON (machine-readable)
 
-Hər zəiflik üçün:
-- CVSS skoru və ciddilik səviyyəsi
-- MITRE ATT&CK Tactic/Technique
-- Proof of Concept (sübut)
-- SHA-256 Evidence Hash
-- False Positive Analizi
-- Addım-addım Remediation
+Each finding includes:
+- CVSS score and severity rating
+- MITRE ATT&CK Tactic/Technique mapping
+- Evidence and proof (tool output)
+- SHA-256 evidence integrity hash
+- False positive analysis
+- Step-by-step remediation guidance
 
 ---
 
-## 🧪 Testlər
+## 🧪 Tests
 
 ```bash
-# Bütün testləri işlət
+# Run all tests
 pytest tests/ -v
 
-# Spesifik modul
+# Specific module
 pytest tests/test_sandbox.py -v
 ```
 
 ---
 
-## 🛡️ Təhlükəsizlik Xüsusiyyətləri
+## 🛡️ Safety & Security Features
 
-- **Command Injection Qorunması** — Bütün komandalar whitelist + dangerous pattern yoxlamasından keçir
-- **Docker Sandbox** — Alətlər izolyasiya edilmiş konteynerdə icra edilir, host təmiz qalır
-- **Scope Guard** — Yalnız icazə verilmiş subnet-lərə skan icazəsi
-- **Evidence Chain** — Hər tapıntı SHA-256 ilə mühürlənir
-- **No Credential Leak** — API açarları `.env` faylında, `.gitignore`-da qorunur
+- **Command Injection Protection** — All commands pass through whitelist + dangerous pattern validation
+- **Docker Sandbox Isolation** — All tools run in an isolated container; the host system stays clean
+- **Scope Guard** — Only authorized subnets can be assessed
+- **Evidence Chain** — Every finding is sealed with SHA-256 hash for forensic integrity
+- **No Credential Leaks** — API keys stored in `.env`, protected by `.gitignore`
+- **Input Sanitization** — All AI-generated commands are sanitized before execution
 
 ---
 
-## 📋 Tələblər
+## 📋 System Requirements
 
-| Komponent | Minimum Versiya |
-|-----------|----------------|
+| Component | Minimum |
+|-----------|---------|
 | Python | 3.10+ |
 | Docker | 20.10+ |
-| RAM | 4 GB (8 GB tövsiyə) |
-| Disk | 5 GB (Kali image üçün) |
+| RAM | 4 GB (8 GB recommended) |
+| Disk | 5 GB (for Kali image) |
 | OS | Windows 10/11, Ubuntu 20.04+ |
 
 ---
 
-## 🤝 Əlavə Etmək İstəyirsiniz?
+## 🤝 Contributing
 
-1. Fork edin
-2. Feature branch yaradın (`git checkout -b feature/yeni-aletler`)
-3. Commit edin (`git commit -m 'Yeni alət əlavə edildi'`)
-4. Push edin (`git push origin feature/yeni-aletler`)
-5. Pull Request açın
+1. Fork the repository
+2. Create a feature branch (`git checkout -b feature/new-assessment-tool`)
+3. Commit your changes (`git commit -m 'Add new assessment tool'`)
+4. Push to the branch (`git push origin feature/new-assessment-tool`)
+5. Open a Pull Request
 
 ---
 
-## 📄 Lisenziya
+## 📄 License
 
-MIT License — Təfərrüatlar üçün `LICENSE` faylına baxın.
+MIT License — See `LICENSE` file for details.
 
 ---
 
 <div align="center">
 
-**⭐ Bu layihə xoşunuza gəldisə, star verməyi unutmayın!**
+**⭐ If you find this project useful, please give it a star!**
 
-*GhostRecon — AI ilə gücləndirilmiş avtomatik penetrasiya testi*
+*GhostRecon — AI-Powered Security Assessment Framework for Lab Environments*
 
 </div>
