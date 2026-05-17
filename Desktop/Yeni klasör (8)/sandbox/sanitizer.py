@@ -79,13 +79,17 @@ def sanitize_command(tool_name: str, args: List[str]) -> List[str]:
 
     safe_args = [tool_name]
 
-    for arg in args:
+    for i, arg in enumerate(args):
         arg = str(arg).strip()
         if not arg:
             continue
 
         # 2. Təhlükəli pattern yoxlaması
         for pattern in DANGEROUS_PATTERNS:
+            # Hydra/credential alətlərində parol argumentləri xüsusi simvol
+            # ehtiva edə bilər — bunlara icazə ver
+            if pattern == r"[;&|`$]" and i > 0 and str(args[i-1]).strip() in ("-p", "-P", "-l", "-L", "--password"):
+                continue
             if re.search(pattern, arg):
                 raise SanitizationError(
                     f"Təhlükəli pattern aşkarlandı: '{arg}' — Pattern: {pattern}"

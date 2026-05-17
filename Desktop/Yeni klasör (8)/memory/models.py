@@ -11,7 +11,7 @@ import enum
 from datetime import datetime
 from typing import Any, Dict, List, Optional
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, model_validator
 
 
 # ============================================
@@ -159,6 +159,25 @@ class VulnerabilityModel(BaseModel):
     evidence_hash: Optional[str] = None
     remediation: Optional[str] = None
     discovered_at: Optional[datetime] = None
+
+    @model_validator(mode="before")
+    @classmethod
+    def coerce_db_values(cls, values):
+        """DB-dən oxunan dəyərləri düzgün tiplərə çevir."""
+        if isinstance(values, dict):
+            # severity: string → Severity enum
+            sev = values.get("severity")
+            if isinstance(sev, str) and sev not in Severity.__members__:
+                try:
+                    values["severity"] = Severity(sev)
+                except ValueError:
+                    values["severity"] = Severity.INFO
+            # false_positive / verified: int → bool
+            for field in ("false_positive", "verified"):
+                val = values.get(field)
+                if isinstance(val, int):
+                    values[field] = bool(val)
+        return values
 
 
 class CredentialModel(BaseModel):

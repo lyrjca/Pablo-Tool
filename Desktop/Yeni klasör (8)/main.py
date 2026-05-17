@@ -44,6 +44,12 @@ def _resolve_env_vars(d: dict) -> dict:
             d[key] = os.getenv(value[2:-1], "")
         elif isinstance(value, dict):
             _resolve_env_vars(value)
+        elif isinstance(value, list):
+            for i, item in enumerate(value):
+                if isinstance(item, dict):
+                    _resolve_env_vars(item)
+                elif isinstance(item, str) and item.startswith("${") and item.endswith("}"):
+                    value[i] = os.getenv(item[2:-1], "")
     return d
 
 

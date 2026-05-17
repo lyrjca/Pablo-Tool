@@ -136,6 +136,14 @@ class AgentDatabase:
         cur = await self._conn.execute("SELECT COUNT(*) as cnt FROM agent_steps")
         return (await cur.fetchone())["cnt"]
 
+    async def get_target_by_ip_or_id(self, target_id_or_ip) -> Optional[TargetModel]:
+        """Target-i ID və ya IP ilə tap."""
+        if isinstance(target_id_or_ip, int):
+            cur = await self._conn.execute("SELECT * FROM targets WHERE id=?", (target_id_or_ip,))
+        else:
+            cur = await self._conn.execute("SELECT * FROM targets WHERE ip=?", (str(target_id_or_ip),))
+        r = await cur.fetchone(); return TargetModel(**dict(r)) if r else None
+
     # --- SUMMARY ---
     async def get_scan_summary(self) -> Dict[str, Any]:
         t = await (await self._conn.execute("SELECT COUNT(*) as c FROM targets")).fetchone()

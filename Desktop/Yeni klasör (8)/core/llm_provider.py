@@ -412,3 +412,8 @@ class FallbackChain:
     @property
     def provider_name(self) -> str:
         return f"FallbackChain({', '.join(p.provider_name for p in self.providers)})"
+
+    @property
+    def model(self) -> str:
+        return self.providers[self._current_index].model if self.providers else "unknown"
+
