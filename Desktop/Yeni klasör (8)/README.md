@@ -98,13 +98,56 @@ Bütün bunları **ReAct (Reason + Act) + Reflection** framework-ü ilə edir: h
 - **Docker Desktop** (Windows) və ya **Docker Engine** (Ubuntu/Linux)
 - **API Key** (ən azı bir provider üçün — hamısı pulsuzdur)
 
-### Addım 1: Repo-nu Klonla
+### ⚡ Sürətli Qurulum (One-Click)
+
+**Ubuntu/Linux:**
+```bash
+git clone https://github.com/kaikushh808-eng/PabloDiscordBot.git
+cd PabloDiscordBot
+chmod +x install.sh
+./install.sh
+```
+
+**Windows:**
+```powershell
+git clone https://github.com/kaikushh808-eng/PabloDiscordBot.git
+cd PabloDiscordBot
+python setup_wizard.py
+```
+
+### 🧙 İnteraktiv Setup Wizard (Tövsiyə Edilir!)
+
+Setup Wizard hər şeyi avtomatik edir — gözəl terminal GUI ilə:
+
+```bash
+python setup_wizard.py
+```
+
+<div align="center">
+
+| Addım | Nə Edir |
+|-------|---------|
+| 📋 Sistem Yoxlaması | Python, Docker, disk sahəsi yoxlayır |
+| 🐍 Virtual Mühit | `venv/` yaradır |
+| 📦 Asılılıqlar | `requirements.txt` quraşdırır |
+| 🔑 API Keys | İnteraktiv API key konfiqurasiyası |
+| 🐳 Docker Sandbox | Kali Linux konteynerini qaldırır |
+| 🎉 Son Təlimat | İstifadə komandaslarını göstərir |
+
+</div>
+
+### 📝 Əllə Qurulum (Addım-addım)
+
+<details>
+<summary>Kliklə: Əllə addım-addım qurulum</summary>
+
+#### Addım 1: Repo-nu Klonla
 ```bash
 git clone https://github.com/kaikushh808-eng/PabloDiscordBot.git
 cd PabloDiscordBot
 ```
 
-### Addım 2: Python Virtual Mühiti Yarat
+#### Addım 2: Python Virtual Mühiti Yarat
 ```bash
 # Windows
 python -m venv venv
@@ -115,37 +158,23 @@ python3 -m venv venv
 source venv/bin/activate
 ```
 
-### Addım 3: Asılılıqları Quraşdır
+#### Addım 3: Asılılıqları Quraşdır
 ```bash
 pip install -r requirements.txt
 ```
 
-### Addım 4: API Key-i Təyin Et
+#### Addım 4: API Key-i Təyin Et
 ```bash
-# .env faylı yarat
 cp .env.example .env
+# .env faylını açın və ən azı bir provider üçün API key-i yazın
 ```
 
-`.env` faylını açın və ən azı bir provider üçün API key-i yazın:
-```env
-# Yalnız istifadə etdiyiniz providerin açarını yazın
-GROQ_API_KEY=gsk_your_key_here
-GOOGLE_API_KEY=your_google_key_here
-OPENROUTER_API_KEY=sk-or-v1-your_key_here
-CEREBRAS_API_KEY=csk-your_key_here
-```
-
-### Addım 5: Docker-i Hazırla
-
-**Variant A — Avtomatik (Tövsiyə edilir):**
-Agent ilk dəfə işə düşəndə Docker sandbox-u özü yaradacaq. Sadəcə Docker daemon-un işlədiyindən əmin olun.
-
-**Variant B — Əllə (daha sürətli başlama):**
+#### Addım 5: Docker-i Hazırla
 ```bash
 docker-compose up -d
 ```
 
-Bu, Kali Linux konteynerini qaldırıb bütün alətləri (Nmap, Nuclei, SQLmap, Hydra...) əvvəlcədən quraşdıracaq.
+</details>
 
 ---
 
