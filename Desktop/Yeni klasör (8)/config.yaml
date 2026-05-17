@@ -1,0 +1,135 @@
+# ============================================
+# God-Mode AI Red Team Agent — Configuration
+# ============================================
+
+# --- LLM Provider Seçimi ---
+# Dəstəklənən: groq, openrouter, gemini, cerebras
+llm:
+  # ---- Aktiv provider (birini seçin) ----
+  provider: "groq"
+
+  # ---- Fallback zənciri (opsional) ----
+  # Birincisi uğursuz olarsa avtomatik növbətiyə keçir
+  # Aktiv etmək üçün: provider: "fallback"
+  fallback_chain:
+    - provider: "groq"
+      model: "llama-3.3-70b-versatile"
+    - provider: "gemini"
+      model: "gemini-2.0-flash"
+    - provider: "openrouter"
+      model: "meta-llama/llama-3.3-70b-instruct:free"
+    - provider: "cerebras"
+      model: "llama-3.3-70b"
+
+  # ---- Provider Konfiqurasiyaları ----
+  groq:
+    api_key: "${GROQ_API_KEY}"
+    model: "llama-3.3-70b-versatile"
+    # Digər pulsuz modellər: llama-3.1-8b-instant, mixtral-8x7b-32768, gemma2-9b-it
+
+  openrouter:
+    api_key: "${OPENROUTER_API_KEY}"
+    model: "meta-llama/llama-3.3-70b-instruct:free"
+    # Digər pulsuz modellər:
+    #   qwen/qwen-2.5-72b-instruct:free
+    #   deepseek/deepseek-chat-v3-0324:free
+    #   google/gemini-2.0-flash-exp:free
+    #   mistralai/mistral-small-3.1-24b-instruct:free
+    #   microsoft/phi-4-reasoning-plus:free
+
+  gemini:
+    api_key: "${GOOGLE_API_KEY}"
+    model: "gemini-2.0-flash"
+    # Digər modellər: gemini-1.5-flash, gemini-1.5-pro (2 RPM limit)
+
+  cerebras:
+    api_key: "${CEREBRAS_API_KEY}"
+    model: "llama-3.3-70b"
+    # ~2000 token/saniyə — dünyanın ən sürətli inference-i
+    # Digər: llama-3.1-8b
+
+  # ---- Ümumi Parametrlər ----
+  temperature: 0.2
+  max_tokens: 4096
+  timeout: 60
+
+# --- Agent Parametrləri ---
+agent:
+  max_steps: 30
+  max_retries: 3
+  thinking_delay: 1.0
+  aggression_profile: "normal"  # stealth | normal | aggressive
+
+# --- Hədəf Scope ---
+scope:
+  allowed_subnets:
+    - "192.168.1.0/24"
+    - "10.0.0.0/8"
+    - "172.16.0.0/12"
+  excluded_ips:
+    - "192.168.1.1"
+
+# --- Docker Sandbox ---
+docker:
+  image: "kalilinux/kali-rolling"
+  container_name: "redteam_sandbox"
+  auto_install_tools: true
+  tools_to_install:
+    - nmap
+    - nuclei
+    - sqlmap
+    - hydra
+    - whatweb
+    - nikto
+    - gobuster
+    - dirb
+    - seclists
+    - curl
+    - netcat-openbsd
+  network_mode: "host"
+  volumes:
+    results: "./results"
+  cleanup_after_scan: false
+
+# --- Dashboard ---
+dashboard:
+  enabled: true
+  host: "127.0.0.1"
+  port: 8443
+
+# --- Reporting ---
+reporting:
+  output_dir: "./reports"
+  formats:
+    - "markdown"
+    - "html"
+    - "json"
+  include_raw_output: true
+  include_evidence_hash: true
+
+# --- Stealth Profiles ---
+profiles:
+  stealth:
+    nmap_timing: "T1"
+    nmap_flags: "-sS -f --data-length 24 --randomize-hosts"
+    scan_delay: "5s"
+    nuclei_rate_limit: 10
+    hydra_tasks: 2
+  normal:
+    nmap_timing: "T3"
+    nmap_flags: "-sV --open"
+    scan_delay: "0s"
+    nuclei_rate_limit: 50
+    hydra_tasks: 8
+  aggressive:
+    nmap_timing: "T4"
+    nmap_flags: "-A -sV -sC --open"
+    scan_delay: "0s"
+    nuclei_rate_limit: 150
+    hydra_tasks: 16
+
+# --- Logging ---
+logging:
+  level: "INFO"
+  file: "./logs/agent.log"
+  console: true

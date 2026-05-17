@@ -1,0 +1,60 @@
+# ============================================
+# God-Mode Red Team Agent — Kali Linux Sandbox
+# ============================================
+# Bu Dockerfile rəsmi Kali Linux imicini əsas götürür
+# və lazımi bütün audit alətlərini əvvəlcədən quraşdırır.
+# Agent bu konteyneri arxa planda qaldırır və
+# bütün komandaları onun içində icra edir.
+
+FROM kalilinux/kali-rolling
+
+LABEL maintainer="PabloRedTeam"
+LABEL description="Ephemeral Kali Sandbox for AI Red Team Agent"
+
+# Quraşdırma zamanı interaktiv sualların qarşısını al
+ENV DEBIAN_FRONTEND=noninteractive
+
+# Sistem yeniləməsi + əsas alətlər
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    # === Kəşfiyyat (Recon) ===
+    nmap \
+    whatweb \
+    dnsutils \
+    whois \
+    # === Web Enumerasiya ===
+    nikto \
+    gobuster \
+    dirb \
+    # === Zəiflik Skaneri ===
+    sqlmap \
+    # === Brute-Force ===
+    hydra \
+    # === Utiliti ===
+    curl \
+    wget \
+    netcat-openbsd \
+    python3 \
+    python3-pip \
+    jq \
+    # === Post-Exploitation ===
+    seclists \
+    && apt-get clean \
+    && rm -rf /var/lib/apt/lists/*
+
+# Nuclei-ni Go binary olaraq quraşdır (APT-də olmaya bilər)
+RUN curl -sL https://github.com/projectdiscovery/nuclei/releases/latest/download/nuclei_$(curl -sL https://api.github.com/repos/projectdiscovery/nuclei/releases/latest | jq -r '.tag_name' | sed 's/v//')_linux_amd64.zip -o /tmp/nuclei.zip \
+    && apt-get update && apt-get install -y unzip \
+    && unzip /tmp/nuclei.zip -d /usr/local/bin/ \
+    && chmod +x /usr/local/bin/nuclei \
+    && rm /tmp/nuclei.zip \
+    && nuclei -update-templates 2>/dev/null || true \
+    && apt-get clean && rm -rf /var/lib/apt/lists/*
+
+# Nəticələr qovluğu
+RUN mkdir -p /results /tmp/agent
+
+# İş qovluğu
+WORKDIR /tmp/agent
+
+# Konteyner "diri" qalsın (agent komandalar göndərsin deyə)
+CMD ["tail", "-f", "/dev/null"]

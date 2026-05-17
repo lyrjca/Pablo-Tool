@@ -1,0 +1,16 @@
+{
+  "tool_name": "hydra",
+  "description": "Network login brute-forcer — SSH, FTP, HTTP, MySQL, RDP, SMB",
+  "docker_command": "hydra {flags} -l {username} -P {password_list} {target} {service}",
+  "input_schema": {
+    "target": {"type": "string", "required": true, "description": "Hədəf IP"},
+    "service": {"type": "string", "required": true, "description": "Servis adı (ssh, ftp, mysql, rdp, smb, http-post-form)"},
+    "username": {"type": "string", "required": false, "default": "admin", "description": "İstifadəçi adı"},
+    "password_list": {"type": "string", "required": false, "default": "/usr/share/seclists/Passwords/Common-Credentials/top-50.txt", "description": "Parol siyahısı faylı"},
+    "flags": {"type": "string", "required": false, "default": "-t 8 -W 2", "description": "Əlavə Hydra flag-ları"}
+  },
+  "output_parser": "hydra",
+  "applicable_when": "Login xidməti (SSH, FTP, MySQL, RDP) tapıldıqda — zəif parol yoxlaması",
+  "mitre_technique": "T1110.001",
+  "timeout": 300
+}

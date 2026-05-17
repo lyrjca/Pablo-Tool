@@ -1,0 +1,12 @@
+{
+  "tool_name": "whatweb",
+  "description": "Web technology fingerprinting — CMS, frameworks, programming languages, JS libraries",
+  "docker_command": "whatweb {target_url} -v",
+  "input_schema": {
+    "target_url": {"type": "string", "required": true, "description": "Hədəf URL (http://target/)"}
+  },
+  "output_parser": "whatweb",
+  "applicable_when": "Web server tapıldıqda — texnologiya stack-ini (CMS, framework, dil) müəyyən etmək",
+  "mitre_technique": "T1592.004",
+  "timeout": 120
+}

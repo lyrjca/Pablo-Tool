@@ -1,0 +1,14 @@
+{
+  "tool_name": "nmap",
+  "description": "Network mapper — port scanning, service version detection, OS fingerprinting",
+  "docker_command": "nmap {flags} -p {ports} {target} -oN /results/nmap_{target}.txt",
+  "input_schema": {
+    "target": {"type": "string", "required": true, "description": "Hədəf IP və ya hostname"},
+    "ports": {"type": "string", "required": false, "default": "1-1000", "description": "Port aralığı (məs: 80,443 və ya 1-65535)"},
+    "flags": {"type": "string", "required": false, "default": "-sV --open", "description": "Əlavə Nmap flag-ları"}
+  },
+  "output_parser": "nmap",
+  "applicable_when": "Initial reconnaissance — hədəfin açıq portlarını və xidmətlərini kəşf etmək lazımdır",
+  "mitre_technique": "T1046",
+  "timeout": 600
+}

@@ -1,0 +1,32 @@
+# ============================================
+# God-Mode Red Team Agent — Docker Compose
+# ============================================
+# Bir əmrlə hər şeyi qaldırır:
+#   docker-compose up -d
+#
+# Kali sandbox + nəticələr volume mount
+
+version: "3.9"
+
+services:
+  # === Kali Linux Sandbox ===
+  sandbox:
+    build:
+      context: .
+      dockerfile: Dockerfile.kali
+    container_name: redteam_sandbox
+    network_mode: host           # Host şəbəkəsinə tam çıxış
+    restart: unless-stopped
+    volumes:
+      - ./results:/results       # Alət nəticələri host-a yazılır
+    cap_add:
+      - NET_RAW                  # Nmap SYN scan üçün lazımdır
+      - NET_ADMIN                # Şəbəkə manipulyasiyası
+    security_opt:
+      - no-new-privileges:true   # Privilege escalation-un qarşısı
+    stdin_open: true
+    tty: true
+
+volumes:
+  results:
+    driver: local

@@ -1,0 +1,29 @@
+# ============================================
+# God-Mode AI Red Team Agent — Dependencies
+# ============================================
+
+# --- Core AI & API ---
+httpx>=0.27.0                # Async HTTP client (Groq API üçün)
+pydantic>=2.7.0              # Data validation & JSON schema
+
+# --- Database ---
+aiosqlite>=0.20.0            # Async SQLite driver
+
+# --- Docker SDK ---
+docker>=7.1.0                # Docker Engine API (Python SDK)
+
+# --- Dashboard ---
+fastapi>=0.111.0             # Web framework (Dashboard API)
+uvicorn[standard]>=0.30.0    # ASGI server
+websockets>=12.0             # Real-time WebSocket
+
+# --- Reporting ---
+jinja2>=3.1.4                # Template engine (HTML/MD reports)
+rich>=13.7.0                 # Terminal formatlaması (rəngli çıxış)
+
+# --- CLI ---
+pyyaml>=6.0.1                # config.yaml parser
+click>=8.1.7                 # CLI interface
+
+# --- Security ---
+python-dotenv>=1.0.1         # .env faylından API key oxumaq

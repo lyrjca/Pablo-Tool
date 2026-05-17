@@ -1,0 +1,12 @@
+{
+  "tool_name": "nikto",
+  "description": "Web server vulnerability scanner — outdated software, dangerous files, misconfigurations",
+  "docker_command": "nikto -h {target_url} -o /results/nikto.txt -Format txt",
+  "input_schema": {
+    "target_url": {"type": "string", "required": true, "description": "Hədəf URL (http://target/)"}
+  },
+  "output_parser": "raw",
+  "applicable_when": "Web server tapıldıqda — server səviyyəsində misconfiguration və köhnə versiya yoxlaması",
+  "mitre_technique": "T1595.002",
+  "timeout": 300
+}

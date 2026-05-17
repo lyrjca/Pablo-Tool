@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GhostRecon — AI Red Team Dashboard</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="dashboard">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <span class="logo-icon">👻</span>
+                <h1>GhostRecon</h1>
+                <span class="badge">AI Red Team</span>
+            </div>
+            <div class="status-bar">
+                <span id="ws-status" class="status-dot offline">●</span>
+                <span id="ws-label">Bağlantı yoxdur</span>
+            </div>
+        </header>
+
+        <!-- Stats Cards -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-value" id="stat-steps">0</div>
+                <div class="stat-label">Addımlar</div>
+            </div>
+            <div class="stat-card critical">
+                <div class="stat-value" id="stat-vulns">0</div>
+                <div class="stat-label">Zəifliklər</div>
+            </div>
+            <div class="stat-card success">
+                <div class="stat-value" id="stat-creds">0</div>
+                <div class="stat-label">Credential-lar</div>
+            </div>
+            <div class="stat-card info">
+                <div class="stat-value" id="stat-services">0</div>
+                <div class="stat-label">Xidmətlər</div>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-grid">
+            <!-- Agent Thought Stream -->
+            <div class="panel thought-panel">
+                <div class="panel-header">
+                    <h2>🧠 Agent Düşüncə Axını</h2>
+                    <span class="panel-badge" id="current-phase">RECON</span>
+                </div>
+                <div class="panel-body" id="thought-stream">
+                    <div class="empty-state">Agent hələ başlamayıb...</div>
+                </div>
+            </div>
+
+            <!-- Findings -->
+            <div class="panel findings-panel">
+                <div class="panel-header">
+                    <h2>🎯 Tapıntılar</h2>
+                </div>
+                <div class="panel-body" id="findings-list">
+                    <div class="empty-state">Hələ tapıntı yoxdur...</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>

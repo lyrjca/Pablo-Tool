@@ -1,0 +1,13 @@
+{
+  "tool_name": "gobuster",
+  "description": "Directory and file brute-forcing on web servers",
+  "docker_command": "gobuster dir -u {target_url} -w {wordlist} -o /results/gobuster.txt -q",
+  "input_schema": {
+    "target_url": {"type": "string", "required": true, "description": "Hədəf URL (http://target/)"},
+    "wordlist": {"type": "string", "required": false, "default": "/usr/share/seclists/Discovery/Web-Content/common.txt", "description": "Wordlist faylı"}
+  },
+  "output_parser": "gobuster",
+  "applicable_when": "Web server (HTTP/HTTPS) tapıldıqda — gizli qovluq və faylları kəşf etmək",
+  "mitre_technique": "T1595.003",
+  "timeout": 300
+}
